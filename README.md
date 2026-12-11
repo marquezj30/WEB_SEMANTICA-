@@ -2,9 +2,9 @@
 
 ## Equipo
 
- **Johan Marquez Zuñiga**
- **Diego Nova Rosas**
- **Renzo Murrillo Alvarez**
+ **Johan Marquez Zuñiga**  , 
+ **Diego Nova Rosas**  , 
+ **Renzo Murrillo Alvarez** . 
 
 
 Aplicación que representa sitios culturales de Arequipa con una ontología OWL y datos RDF, los consulta con SPARQL y los integra con **Wikidata** (endpoint SPARQL externo).
