@@ -1,0 +1,275 @@
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix tc:   <http://example.org/ontologia/turismoArequipa#> .
+
+# =====================================================================
+#  ONTOLOGIA: Turismo cultural en Arequipa
+#  Pregunta guia: ¿donde esta un sitio cultural, a que periodo historico
+#  pertenece, quien lo gestiona y que actividades ocurren en el?
+# =====================================================================
+
+<http://example.org/ontologia/turismoArequipa> a owl:Ontology ;
+    rdfs:label "Ontologia de turismo cultural de Arequipa"@es ;
+    rdfs:comment "Representa sitios culturales de Arequipa, su ubicacion, periodo historico, gestion institucional y eventos, y los vincula con entidades de Wikidata."@es .
+
+# ------------------------------- CLASES ------------------------------
+
+tc:SitioCultural a owl:Class ;
+    rdfs:label "Sitio cultural"@es ;
+    rdfs:comment "Lugar de interes patrimonial o cultural que un visitante puede conocer. Es la clase central del dominio."@es .
+
+tc:Museo a owl:Class ; rdfs:subClassOf tc:SitioCultural ;
+    rdfs:label "Museo"@es ;
+    rdfs:comment "Institucion que conserva y expone colecciones con valor cultural."@es .
+
+tc:Monumento a owl:Class ; rdfs:subClassOf tc:SitioCultural ;
+    rdfs:label "Monumento"@es ;
+    rdfs:comment "Construccion o conjunto declarado de valor historico; un sitio puede ser a la vez Iglesia y Monumento."@es .
+
+tc:Iglesia a owl:Class ; rdfs:subClassOf tc:SitioCultural ;
+    rdfs:label "Iglesia"@es ;
+    rdfs:comment "Templo cristiano, incluye catedrales."@es .
+
+tc:Monasterio a owl:Class ; rdfs:subClassOf tc:SitioCultural ;
+    rdfs:label "Monasterio"@es ;
+    rdfs:comment "Edificio habitado por monjes o monjas."@es .
+
+tc:Casona a owl:Class ; rdfs:subClassOf tc:SitioCultural ;
+    rdfs:label "Casona"@es ;
+    rdfs:comment "Casa senorial historica."@es .
+
+tc:SitioArqueologico a owl:Class ; rdfs:subClassOf tc:SitioCultural ;
+    rdfs:label "Sitio arqueologico"@es ;
+    rdfs:comment "Lugar con vestigios materiales de ocupaciones pasadas. Reservada para ampliar el catalogo."@es .
+
+tc:Ubicacion a owl:Class ;
+    rdfs:label "Ubicacion"@es ;
+    rdfs:comment "Lugar geografico (ciudad, distrito) donde esta un sitio cultural."@es .
+
+tc:PeriodoHistorico a owl:Class ;
+    rdfs:label "Periodo historico"@es ;
+    rdfs:comment "Etapa historica a la que se asocia un sitio (por ejemplo colonial o republicano)."@es .
+
+tc:EventoCultural a owl:Class ;
+    rdfs:label "Evento cultural"@es ;
+    rdfs:comment "Actividad con fecha de inicio y fin que se realiza en un sitio cultural."@es .
+
+tc:Institucion a owl:Class ;
+    rdfs:label "Institucion"@es ;
+    rdfs:comment "Organizacion que gestiona o administra un sitio cultural."@es .
+
+tc:Persona a owl:Class ;
+    rdfs:label "Persona"@es ;
+    rdfs:comment "Persona vinculada a un sitio u obra (por ejemplo, arquitecto)."@es .
+
+tc:Obra a owl:Class ;
+    rdfs:label "Obra"@es ;
+    rdfs:comment "Obra de arte o bien mueble expuesto en un sitio. Reservada para ampliar el catalogo con colecciones."@es .
+
+tc:Fuente a owl:Class ;
+    rdfs:label "Fuente"@es ;
+    rdfs:comment "Sistema o servicio externo del que se obtienen datos (por ejemplo, el endpoint SPARQL de Wikidata)."@es .
+
+tc:RecursoExterno a owl:Class ;
+    rdfs:label "Recurso externo"@es ;
+    rdfs:comment "Entidad descrita en una fuente externa que corresponde a un sitio local."@es .
+
+# ---------------------- PROPIEDADES DE OBJETO -----------------------
+
+tc:tieneUbicacion a owl:ObjectProperty ;
+    rdfs:label "tiene ubicacion"@es ;
+    rdfs:comment "Relaciona un sitio cultural con el lugar donde esta."@es ;
+    rdfs:domain tc:SitioCultural ; rdfs:range tc:Ubicacion .
+
+tc:perteneceA a owl:ObjectProperty ;
+    rdfs:label "pertenece a"@es ;
+    rdfs:comment "Relaciona un sitio con un periodo historico. Un sitio puede tener varios (origen y reconstruccion)."@es ;
+    rdfs:domain tc:SitioCultural ; rdfs:range tc:PeriodoHistorico .
+
+tc:seRealizaEn a owl:ObjectProperty ;
+    rdfs:label "se realiza en"@es ;
+    rdfs:comment "Indica el sitio donde ocurre un evento cultural."@es ;
+    rdfs:domain tc:EventoCultural ; rdfs:range tc:SitioCultural .
+
+tc:gestionadoPor a owl:ObjectProperty ;
+    rdfs:label "gestionado por"@es ;
+    rdfs:comment "Vincula un sitio con la institucion que lo administra."@es ;
+    rdfs:domain tc:SitioCultural ; rdfs:range tc:Institucion .
+
+tc:disenadoPor a owl:ObjectProperty ;
+    rdfs:label "disenado por"@es ;
+    rdfs:comment "Vincula un sitio con la persona que lo diseno o reconstruyo."@es ;
+    rdfs:domain tc:SitioCultural ; rdfs:range tc:Persona .
+
+tc:exhibidaEn a owl:ObjectProperty ;
+    rdfs:label "exhibida en"@es ;
+    rdfs:comment "Vincula una obra con el sitio donde se exhibe."@es ;
+    rdfs:domain tc:Obra ; rdfs:range tc:SitioCultural .
+
+tc:creadaPor a owl:ObjectProperty ;
+    rdfs:label "creada por"@es ;
+    rdfs:comment "Vincula una obra con su autor."@es ;
+    rdfs:domain tc:Obra ; rdfs:range tc:Persona .
+
+tc:obtenidoDe a owl:ObjectProperty ;
+    rdfs:label "obtenido de"@es ;
+    rdfs:comment "Indica la fuente externa de la que proviene un recurso externo."@es ;
+    rdfs:domain tc:RecursoExterno ; rdfs:range tc:Fuente .
+
+tc:describeA a owl:ObjectProperty ;
+    rdfs:label "describe a"@es ;
+    rdfs:comment "Relaciona un recurso externo con el sitio local que describe."@es ;
+    rdfs:domain tc:RecursoExterno ; rdfs:range tc:SitioCultural .
+
+# ----------------------- PROPIEDADES DE DATOS -----------------------
+
+tc:ciudad a owl:DatatypeProperty ;
+    rdfs:label "ciudad"@es ; rdfs:domain tc:Ubicacion ; rdfs:range xsd:string .
+
+tc:distrito a owl:DatatypeProperty ;
+    rdfs:label "distrito"@es ; rdfs:domain tc:Ubicacion ; rdfs:range xsd:string .
+
+tc:fechaInicio a owl:DatatypeProperty ;
+    rdfs:label "fecha de inicio"@es ; rdfs:domain tc:EventoCultural ; rdfs:range xsd:dateTime .
+
+tc:fechaFin a owl:DatatypeProperty ;
+    rdfs:label "fecha de fin"@es ; rdfs:domain tc:EventoCultural ; rdfs:range xsd:dateTime .
+
+tc:anioReferencia a owl:DatatypeProperty ;
+    rdfs:label "anio de referencia historica"@es ;
+    rdfs:comment "Anio historico documentado del sitio (fundacion, finalizacion o reconstruccion). El criterio de cada sitio esta en su rdfs:comment."@es ;
+    rdfs:domain tc:SitioCultural ; rdfs:range xsd:integer .
+
+tc:identificadorExterno a owl:DatatypeProperty ;
+    rdfs:label "identificador externo"@es ;
+    rdfs:comment "Identificador del recurso en la fuente externa (por ejemplo el codigo Q de Wikidata)."@es ;
+    rdfs:domain tc:RecursoExterno ; rdfs:range xsd:string .
+
+tc:urlEndpoint a owl:DatatypeProperty ;
+    rdfs:label "URL del endpoint"@es ; rdfs:domain tc:Fuente ; rdfs:range xsd:anyURI .
+
+# ============================ INDIVIDUOS ============================
+
+# --- Periodos historicos
+tc:PeriodoColonial a tc:PeriodoHistorico, owl:NamedIndividual ;
+    rdfs:label "Periodo colonial" .
+
+tc:PeriodoRepublicano a tc:PeriodoHistorico, owl:NamedIndividual ;
+    rdfs:label "Periodo republicano" .
+
+# --- Instituciones y personas
+tc:UCSM a tc:Institucion, owl:NamedIndividual ;
+    rdfs:label "Universidad Católica de Santa María" ;
+    rdfs:comment "Propietaria y operadora del Museo Santuarios Andinos segun Wikidata (propiedades P127 y P137)." .
+
+tc:ArquidiocesisArequipa a tc:Institucion, owl:NamedIndividual ;
+    rdfs:label "Arquidiócesis de Arequipa" ;
+    rdfs:comment "Administra la Basilica Catedral de Arequipa segun la ficha de Wikipedia de la catedral." .
+
+tc:LucasPoblete a tc:Persona, owl:NamedIndividual ;
+    rdfs:label "Lucas Poblete" ;
+    rdfs:comment "Arquitecto arequipeno de la reconstruccion de la catedral tras el incendio de 1844 (Wikipedia)." .
+
+# --- Ubicaciones
+tc:UbicacionSantaCatalina a tc:Ubicacion, owl:NamedIndividual ;
+    rdfs:label "Ubicación de Monasterio de Santa Catalina" ;
+    tc:ciudad "Arequipa"^^xsd:string ; tc:distrito "Arequipa"^^xsd:string .
+
+tc:UbicacionCatedralArequipa a tc:Ubicacion, owl:NamedIndividual ;
+    rdfs:label "Ubicación de Catedral de Arequipa" ;
+    tc:ciudad "Arequipa"^^xsd:string .
+
+tc:UbicacionCasaDelMoral a tc:Ubicacion, owl:NamedIndividual ;
+    rdfs:label "Ubicación de Casa del Moral" ;
+    tc:ciudad "Arequipa"^^xsd:string .
+
+tc:UbicacionIglesiaCompania a tc:Ubicacion, owl:NamedIndividual ;
+    rdfs:label "Ubicación de Iglesia de la Compañía de Jesús" ;
+    tc:ciudad "Arequipa"^^xsd:string .
+
+tc:UbicacionMuseoSantuariosAndinos a tc:Ubicacion, owl:NamedIndividual ;
+    rdfs:label "Ubicación de Museo Santuarios Andinos" ;
+    tc:ciudad "Arequipa"^^xsd:string .
+
+# --- Sitios culturales
+tc:SantaCatalina a tc:Monasterio, owl:NamedIndividual ;
+    rdfs:label "Monasterio de Santa Catalina" ;
+    rdfs:comment "anioReferencia = 1579: fecha de inicio (P571) registrada en Wikidata."@es ;
+    rdfs:seeAlso <https://es.wikipedia.org/wiki/Monasterio_de_Santa_Catalina_de_Siena_(Arequipa)> ;
+    tc:tieneUbicacion tc:UbicacionSantaCatalina ;
+    tc:perteneceA tc:PeriodoColonial ;
+    tc:anioReferencia 1579 .
+
+tc:CatedralArequipa a tc:Iglesia, tc:Monumento, owl:NamedIndividual ;
+    rdfs:label "Catedral de Arequipa" ;
+    rdfs:comment "anioReferencia = 1656: finalizacion de la catedral colonial, destruida por incendio en 1844 y reconstruida despues; por eso pertenece a dos periodos."@es ;
+    rdfs:seeAlso <https://es.wikipedia.org/wiki/Catedral_de_Arequipa> ;
+    tc:tieneUbicacion tc:UbicacionCatedralArequipa ;
+    tc:perteneceA tc:PeriodoColonial, tc:PeriodoRepublicano ;
+    tc:gestionadoPor tc:ArquidiocesisArequipa ;
+    tc:disenadoPor tc:LucasPoblete ;
+    tc:anioReferencia 1656 .
+
+tc:CasaDelMoral a tc:Casona, owl:NamedIndividual ;
+    rdfs:label "Casa del Moral" ;
+    rdfs:comment "anioReferencia = 1730: construccion hacia 1730 segun Wikipedia (otras fuentes indican 1733)."@es ;
+    rdfs:seeAlso <https://es.wikipedia.org/wiki/Casa_del_Moral> ;
+    tc:tieneUbicacion tc:UbicacionCasaDelMoral ;
+    tc:perteneceA tc:PeriodoColonial ;
+    tc:anioReferencia 1730 .
+
+tc:IglesiaCompania a tc:Iglesia, owl:NamedIndividual ;
+    rdfs:label "Iglesia de la Compañía de Jesús" ;
+    rdfs:comment "anioReferencia = 1698: fachada principal reconstruida en 1698-99 tras un terremoto."@es ;
+    rdfs:seeAlso <https://es.wikipedia.org/wiki/Iglesia_de_la_Compa%C3%B1%C3%ADa_(Arequipa)> ;
+    tc:tieneUbicacion tc:UbicacionIglesiaCompania ;
+    tc:perteneceA tc:PeriodoColonial ;
+    tc:anioReferencia 1698 .
+
+tc:MuseoSantuariosAndinos a tc:Museo, owl:NamedIndividual ;
+    rdfs:label "Museo Santuarios Andinos" ;
+    rdfs:comment "anioReferencia = 1997: fecha de inicio (P571, 1997-03-26) registrada en Wikidata. Sin periodo historico asignado: no hay una fuente que lo fije, se deja sin dato."@es ;
+    rdfs:seeAlso <https://es.wikipedia.org/wiki/Museo_Santuarios_Andinos> ;
+    tc:tieneUbicacion tc:UbicacionMuseoSantuariosAndinos ;
+    tc:gestionadoPor tc:UCSM ;
+    tc:anioReferencia 1997 .
+
+# --- Evento (datos de demostracion)
+tc:VisitaDePrueba a tc:EventoCultural, owl:NamedIndividual ;
+    rdfs:label "Visita de prueba (actividad simulada)" ;
+    rdfs:comment "Evento simulado para demostrar el modelo de agenda; sus fechas no son reales."@es ;
+    tc:seRealizaEn tc:SantaCatalina ;
+    tc:fechaInicio "2026-12-01T10:00:00"^^xsd:dateTime ;
+    tc:fechaFin "2026-12-01T11:00:00"^^xsd:dateTime .
+
+# --- Fuente externa y recursos externos (Wikidata)
+tc:Wikidata a tc:Fuente, owl:NamedIndividual ;
+    rdfs:label "Wikidata" ;
+    tc:urlEndpoint "https://query.wikidata.org/sparql"^^xsd:anyURI .
+
+tc:RecursoWD_Q1538957 a tc:RecursoExterno, owl:NamedIndividual ;
+    rdfs:label "Entidad Q1538957 en Wikidata" ;
+    tc:obtenidoDe tc:Wikidata ; tc:describeA tc:SantaCatalina ;
+    tc:identificadorExterno "Q1538957" .
+
+tc:RecursoWD_Q2942282 a tc:RecursoExterno, owl:NamedIndividual ;
+    rdfs:label "Entidad Q2942282 en Wikidata" ;
+    tc:obtenidoDe tc:Wikidata ; tc:describeA tc:CatedralArequipa ;
+    tc:identificadorExterno "Q2942282" .
+
+tc:RecursoWD_Q5047944 a tc:RecursoExterno, owl:NamedIndividual ;
+    rdfs:label "Entidad Q5047944 en Wikidata" ;
+    tc:obtenidoDe tc:Wikidata ; tc:describeA tc:CasaDelMoral ;
+    tc:identificadorExterno "Q5047944" .
+
+tc:RecursoWD_Q5912363 a tc:RecursoExterno, owl:NamedIndividual ;
+    rdfs:label "Entidad Q5912363 en Wikidata" ;
+    tc:obtenidoDe tc:Wikidata ; tc:describeA tc:IglesiaCompania ;
+    tc:identificadorExterno "Q5912363" .
+
+tc:RecursoWD_Q16609845 a tc:RecursoExterno, owl:NamedIndividual ;
+    rdfs:label "Entidad Q16609845 en Wikidata" ;
+    tc:obtenidoDe tc:Wikidata ; tc:describeA tc:MuseoSantuariosAndinos ;
+    tc:identificadorExterno "Q16609845" .

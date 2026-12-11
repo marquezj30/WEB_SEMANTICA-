@@ -1,0 +1,54 @@
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix wd:     <http://www.wikidata.org/entity/> .
+@prefix tc:     <http://example.org/ontologia/turismoArequipa#> .
+
+# =====================================================================
+#  ALINEACION DE ESQUEMAS Y VINCULACION DE DATOS
+#  Cada correspondencia se justifica por definicion, no por el nombre.
+#  Fuentes: definiciones de Wikidata (consultadas en su endpoint) y schema.org.
+# =====================================================================
+
+# ---- 1. owl:equivalentClass (mismo concepto) --------------------------
+
+# Wikidata Q44613 "monasterio": "edificio habitado por monjes o monjas".
+# tc:Monasterio se define igual: "Edificio habitado por monjes o monjas".
+tc:Monasterio owl:equivalentClass wd:Q44613 .
+
+# Wikidata Q33506 "museo": "institucion que conserva y expone colecciones con
+# valor cultural". Coincide con la definicion de tc:Museo.
+tc:Museo owl:equivalentClass wd:Q33506 .
+
+# schema:Museum: "A museum." tc:Museo agrupa exactamente los museos.
+tc:Museo owl:equivalentClass schema:Museum .
+
+# ---- 2. owl:equivalentProperty (mismo significado) --------------------
+
+# schema:startDate / schema:endDate: "fecha y hora de inicio / fin del elemento",
+# usadas sobre schema:Event. tc:fechaInicio / tc:fechaFin significan lo mismo
+# sobre tc:EventoCultural. El rango de schema.org (Date o DateTime) es mas amplio
+# que xsd:dateTime; el significado es el mismo, por eso es equivalentProperty.
+tc:fechaInicio owl:equivalentProperty schema:startDate .
+tc:fechaFin    owl:equivalentProperty schema:endDate .
+
+# ---- 3. owl:sameAs (la misma entidad del mundo real) ------------------
+# Cada individuo local y la entidad de Wikidata designan el mismo sitio.
+# Se verifico por nombre, coordenadas y, cuando existe, fecha de inicio
+# (ver evidencias/ y datos_externos/wikidata_respuesta.json).
+
+tc:SantaCatalina          owl:sameAs wd:Q1538957 .
+tc:CatedralArequipa       owl:sameAs wd:Q2942282 .
+tc:CasaDelMoral           owl:sameAs wd:Q5047944 .
+tc:IglesiaCompania        owl:sameAs wd:Q5912363 .
+tc:MuseoSantuariosAndinos owl:sameAs wd:Q16609845 .
+
+# ---- 4. Correspondencias que NO se establecen (y por que) -------------
+# * tc:Iglesia vs. clase de Wikidata: Wikidata clasifica la catedral como
+#   "catedral" (Q2977) y la Compania como "iglesia jesuitica" (Q56395672),
+#   clases mas especificas. Declarar equivalencia haria iguales conceptos
+#   distintos; seria una relacion de subclase, que el proyecto no necesita.
+# * tc:Casona vs. "casa" (Q3947): "casa" es mas general (edificacion para ser
+#   habitada); una casona es solo un tipo de casa. No son equivalentes.
+# * tc:ciudad / tc:distrito: no existe propiedad externa con el mismo dominio
+#   (Ubicacion) y rango (cadena); schema:addressLocality aplica a PostalAddress.
