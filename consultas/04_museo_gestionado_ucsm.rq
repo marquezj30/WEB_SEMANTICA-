@@ -1,0 +1,9 @@
+# CONSULTA 4 - ASK
+# Proposito: comprobar si existe un museo gestionado por la Universidad Catolica
+# de Santa Maria. Responde true/false.
+PREFIX tc: <http://example.org/ontologia/turismoArequipa#>
+
+ASK {
+  ?m a tc:Museo ;
+     tc:gestionadoPor tc:UCSM .
+}

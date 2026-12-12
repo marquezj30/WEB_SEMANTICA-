@@ -1,0 +1,20 @@
+# CONSULTA 5 - CONSTRUCT
+# Proposito: generar un grafo nuevo con el vocabulario schema.org (nombre, tipo
+# y enlace de identidad) a partir de los sitios locales, para publicarlo o
+# intercambiarlo con sistemas que entienden schema.org.
+# Requiere cargar correspondencias.ttl (usa owl:sameAs hacia Wikidata).
+PREFIX tc:     <http://example.org/ontologia/turismoArequipa#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:    <http://www.w3.org/2002/07/owl#>
+PREFIX schema: <https://schema.org/>
+
+CONSTRUCT {
+  ?s a schema:TouristAttraction ;
+     schema:name ?nombre ;
+     schema:sameAs ?wd .
+}
+WHERE {
+  ?s a/rdfs:subClassOf* tc:SitioCultural ;
+     rdfs:label ?nombre ;
+     owl:sameAs ?wd .
+}

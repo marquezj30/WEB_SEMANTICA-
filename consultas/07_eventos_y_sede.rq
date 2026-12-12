@@ -1,0 +1,15 @@
+# CONSULTA 7 - SELECT con recorrido de propiedades
+# Proposito: eventos culturales con su sede, la institucion que la gestiona
+# (si existe) y el periodo de la sede.
+PREFIX tc:   <http://example.org/ontologia/turismoArequipa#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?evento ?sede ?inicio ?periodo ?gestor WHERE {
+  ?e a tc:EventoCultural ;
+     rdfs:label ?evento ;
+     tc:fechaInicio ?inicio ;
+     tc:seRealizaEn ?s .
+  ?s rdfs:label ?sede .
+  OPTIONAL { ?s tc:perteneceA/rdfs:label ?periodo }
+  OPTIONAL { ?s tc:gestionadoPor/rdfs:label ?gestor }
+}

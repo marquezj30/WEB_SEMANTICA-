@@ -1,0 +1,13 @@
+# CONSULTA 3 - GROUP BY + COUNT
+# Proposito: cuantos sitios del catalogo pertenecen a cada periodo historico.
+# Un sitio con dos periodos (la Catedral) cuenta en ambos.
+# a/rdfs:subClassOf* recorre las subclases, asi no hace falta un razonador.
+PREFIX tc:   <http://example.org/ontologia/turismoArequipa#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?periodo (COUNT(DISTINCT ?s) AS ?cantidad) WHERE {
+  ?s a/rdfs:subClassOf* tc:SitioCultural .
+  ?s tc:perteneceA/rdfs:label ?periodo .
+}
+GROUP BY ?periodo
+ORDER BY DESC(?cantidad)

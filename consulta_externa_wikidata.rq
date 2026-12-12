@@ -1,0 +1,25 @@
+# CONSULTA EXTERNA - endpoint SPARQL de Wikidata
+# Proposito: obtener, para las entidades Wikidata enlazadas por owl:sameAs,
+# informacion complementaria que no esta en el grafo local: descripcion,
+# coordenadas, fecha de inicio, proteccion patrimonial, estilo arquitectonico
+# y articulo de Wikipedia en espanol.
+# Los valores de VALUES se rellenan dinamicamente desde la consulta local 06.
+PREFIX wd:  <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX schema: <http://schema.org/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX bd: <http://www.bigdata.com/rdf#>
+
+SELECT ?item ?itemLabel ?itemDescription ?coord ?inicio ?proteccionLabel ?estiloLabel ?articuloES WHERE {
+  VALUES ?item { wd:Q1538957 wd:Q2942282 wd:Q5047944 wd:Q5912363 wd:Q16609845 }
+  OPTIONAL { ?item wdt:P625 ?coord . }
+  OPTIONAL { ?item wdt:P571 ?inicio . }
+  OPTIONAL { ?item wdt:P1435 ?proteccion . }
+  OPTIONAL { ?item wdt:P149 ?estilo . }
+  OPTIONAL {
+    ?articuloES schema:about ?item ;
+                schema:isPartOf <https://es.wikipedia.org/> .
+  }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "es,en". }
+}
+ORDER BY ?itemLabel

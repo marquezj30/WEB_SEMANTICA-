@@ -1,0 +1,16 @@
+# CONSULTA 6 - SELECT sobre el enlace de identidad (owl:sameAs)
+# Proposito: obtener, para cada sitio local, la entidad equivalente en Wikidata.
+# La aplicacion usa este resultado para construir la consulta al endpoint externo
+# (integracion de datos propios y externos).
+# Requiere cargar correspondencias.ttl.
+PREFIX tc:   <http://example.org/ontologia/turismoArequipa#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+
+SELECT DISTINCT ?sitio ?wikidata WHERE {
+  ?s a/rdfs:subClassOf* tc:SitioCultural ;
+     rdfs:label ?sitio ;
+     owl:sameAs ?wikidata .
+  FILTER (STRSTARTS(STR(?wikidata), "http://www.wikidata.org/entity/"))
+}
+ORDER BY ?sitio

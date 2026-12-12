@@ -1,0 +1,13 @@
+# CONSULTA 1 - SELECT + OPTIONAL
+# Proposito: listar cada sitio con su ciudad y el/los periodos historicos
+# registrados. OPTIONAL conserva los sitios aun sin periodo (Museo Santuarios Andinos).
+PREFIX tc:   <http://example.org/ontologia/turismoArequipa#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?sitio ?ciudad (GROUP_CONCAT(?periodo; separator=", ") AS ?periodos) WHERE {
+  ?s tc:tieneUbicacion/tc:ciudad ?ciudad ;
+     rdfs:label ?sitio .
+  OPTIONAL { ?s tc:perteneceA/rdfs:label ?periodo }
+}
+GROUP BY ?sitio ?ciudad
+ORDER BY ?sitio

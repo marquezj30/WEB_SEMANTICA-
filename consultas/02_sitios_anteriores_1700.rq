@@ -1,0 +1,12 @@
+# CONSULTA 2 - SELECT + FILTER
+# Proposito: sitios con anio historico de referencia anterior o igual a 1700,
+# ordenados del mas antiguo al mas reciente. Util para rutas de "origen colonial".
+PREFIX tc:   <http://example.org/ontologia/turismoArequipa#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?sitio ?anio WHERE {
+  ?s rdfs:label ?sitio ;
+     tc:anioReferencia ?anio .
+  FILTER (?anio <= 1700)
+}
+ORDER BY ?anio

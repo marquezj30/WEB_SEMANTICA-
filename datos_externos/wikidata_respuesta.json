@@ -1,0 +1,188 @@
+{
+  "head": {
+    "vars": [
+      "item",
+      "itemLabel",
+      "itemDescription",
+      "coord",
+      "inicio",
+      "proteccionLabel",
+      "estiloLabel",
+      "articuloES"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2942282"
+        },
+        "articuloES": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Catedral_de_Arequipa"
+        },
+        "coord": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "Point(-71.5364 -16.3981)"
+        },
+        "itemLabel": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "Basílica Catedral de Arequipa"
+        },
+        "itemDescription": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "templo católico peruano"
+        },
+        "proteccionLabel": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "Patrimonio Cultural de la Nación"
+        },
+        "estiloLabel": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "arquitectura colonial española"
+        }
+      },
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q5047944"
+        },
+        "articuloES": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Casa_del_Moral"
+        },
+        "coord": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "Point(-71.53777778 -16.39694444)"
+        },
+        "itemLabel": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "Casa del Moral"
+        },
+        "itemDescription": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "cultural heritage site in Peru"
+        },
+        "proteccionLabel": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "Patrimonio Cultural de la Nación"
+        },
+        "estiloLabel": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "arquitectura barroca"
+        }
+      },
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q1538957"
+        },
+        "articuloES": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Monasterio_de_Santa_Catalina_de_Siena_(Arequipa)"
+        },
+        "coord": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "Point(-71.536666666 -16.395)"
+        },
+        "itemLabel": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "Monasterio de Santa Catalina de Siena"
+        },
+        "itemDescription": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "monasterio de Arequipa, Perú"
+        },
+        "proteccionLabel": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "Patrimonio Cultural de la Nación"
+        },
+        "inicio": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1579-01-01T00:00:00Z"
+        }
+      },
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q16609845"
+        },
+        "articuloES": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Museo_Santuarios_Andinos"
+        },
+        "coord": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "Point(-71.537594 -16.39987)"
+        },
+        "itemLabel": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "Museo Santuarios Andinos"
+        },
+        "itemDescription": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "museo en Perú"
+        },
+        "inicio": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1997-03-26T00:00:00Z"
+        }
+      },
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q5912363"
+        },
+        "articuloES": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Iglesia_de_la_Compa%C3%B1%C3%ADa_(Arequipa)"
+        },
+        "coord": {
+          "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+          "type": "literal",
+          "value": "Point(-71.536666666 -16.4)"
+        },
+        "itemLabel": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "iglesia de la Compañía (Arequipa)"
+        },
+        "itemDescription": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "iglesia del Centro Histórico de Arequipa"
+        },
+        "proteccionLabel": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "Patrimonio Cultural de la Nación"
+        },
+        "estiloLabel": {
+          "xml:lang": "es",
+          "type": "literal",
+          "value": "barroco andino"
+        }
+      }
+    ]
+  }
+}

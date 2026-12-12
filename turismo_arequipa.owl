@@ -1,321 +1,368 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rdf:RDF
-  xmlns:tc="http://example.org/ontologia/turismoArequipa#"
-  xmlns:owl="http://www.w3.org/2002/07/owl#"
-  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
-  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+   xmlns:tc="http://example.org/ontologia/turismoArequipa#"
 >
-  <owl:DatatypeProperty rdf:about="http://example.org/ontologia/turismoArequipa#fechaFin">
-    <rdfs:label xml:lang="es">fecha de fin</rdfs:label>
-    <rdfs:domain rdf:resource="http://example.org/ontologia/turismoArequipa#EventoCultural"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
-  </owl:DatatypeProperty>
-  <owl:ObjectProperty rdf:about="http://example.org/ontologia/turismoArequipa#seRealizaEn">
-    <rdfs:label xml:lang="es">se realiza en</rdfs:label>
-    <rdfs:comment xml:lang="es">Indica el sitio donde ocurre un evento cultural.</rdfs:comment>
-    <rdfs:domain rdf:resource="http://example.org/ontologia/turismoArequipa#EventoCultural"/>
-    <rdfs:range rdf:resource="http://example.org/ontologia/turismoArequipa#SitioCultural"/>
-  </owl:ObjectProperty>
-  <tc:RecursoExterno rdf:about="http://example.org/ontologia/turismoArequipa#RecursoWD_Q5047944">
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#UbicacionIglesiaCompania">
+    <rdf:type rdf:resource="http://example.org/ontologia/turismoArequipa#Ubicacion"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label>Entidad Q5047944 en Wikidata</rdfs:label>
-    <tc:obtenidoDe>
-      <tc:Fuente rdf:about="http://example.org/ontologia/turismoArequipa#Wikidata">
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-        <rdfs:label>Wikidata</rdfs:label>
-        <tc:urlEndpoint rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://query.wikidata.org/sparql</tc:urlEndpoint>
-      </tc:Fuente>
-    </tc:obtenidoDe>
-    <tc:describeA>
-      <tc:Casona rdf:about="http://example.org/ontologia/turismoArequipa#CasaDelMoral">
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-        <rdfs:label>Casa del Moral</rdfs:label>
-        <rdfs:comment xml:lang="es">anioReferencia = 1730: construccion hacia 1730 segun Wikipedia (otras fuentes indican 1733).</rdfs:comment>
-        <rdfs:seeAlso rdf:resource="https://es.wikipedia.org/wiki/Casa_del_Moral"/>
-        <tc:tieneUbicacion rdf:resource="http://example.org/ontologia/turismoArequipa#UbicacionCasaDelMoral"/>
-        <tc:perteneceA rdf:resource="http://example.org/ontologia/turismoArequipa#PeriodoColonial"/>
-        <tc:anioReferencia rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1730</tc:anioReferencia>
-      </tc:Casona>
-    </tc:describeA>
-    <tc:identificadorExterno>Q5047944</tc:identificadorExterno>
-  </tc:RecursoExterno>
-  <owl:ObjectProperty rdf:about="http://example.org/ontologia/turismoArequipa#perteneceA">
+    <rdfs:label>Ubicación de Iglesia de la Compañía de Jesús</rdfs:label>
+    <tc:ciudad rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Arequipa</tc:ciudad>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#perteneceA">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
     <rdfs:label xml:lang="es">pertenece a</rdfs:label>
     <rdfs:comment xml:lang="es">Relaciona un sitio con un periodo historico. Un sitio puede tener varios (origen y reconstruccion).</rdfs:comment>
     <rdfs:domain rdf:resource="http://example.org/ontologia/turismoArequipa#SitioCultural"/>
     <rdfs:range rdf:resource="http://example.org/ontologia/turismoArequipa#PeriodoHistorico"/>
-  </owl:ObjectProperty>
-  <owl:ObjectProperty rdf:about="http://example.org/ontologia/turismoArequipa#exhibidaEn">
-    <rdfs:label xml:lang="es">exhibida en</rdfs:label>
-    <rdfs:comment xml:lang="es">Vincula una obra con el sitio donde se exhibe.</rdfs:comment>
-    <rdfs:domain rdf:resource="http://example.org/ontologia/turismoArequipa#Obra"/>
-    <rdfs:range rdf:resource="http://example.org/ontologia/turismoArequipa#SitioCultural"/>
-  </owl:ObjectProperty>
-  <tc:RecursoExterno rdf:about="http://example.org/ontologia/turismoArequipa#RecursoWD_Q2942282">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label>Entidad Q2942282 en Wikidata</rdfs:label>
-    <tc:obtenidoDe rdf:resource="http://example.org/ontologia/turismoArequipa#Wikidata"/>
-    <tc:describeA>
-      <tc:Iglesia rdf:about="http://example.org/ontologia/turismoArequipa#CatedralArequipa">
-        <rdf:type rdf:resource="http://example.org/ontologia/turismoArequipa#Monumento"/>
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-        <rdfs:label>Catedral de Arequipa</rdfs:label>
-        <rdfs:comment xml:lang="es">anioReferencia = 1656: finalizacion de la catedral colonial, destruida por incendio en 1844 y reconstruida despues; por eso pertenece a dos periodos.</rdfs:comment>
-        <rdfs:seeAlso rdf:resource="https://es.wikipedia.org/wiki/Catedral_de_Arequipa"/>
-        <tc:tieneUbicacion rdf:resource="http://example.org/ontologia/turismoArequipa#UbicacionCatedralArequipa"/>
-        <tc:perteneceA rdf:resource="http://example.org/ontologia/turismoArequipa#PeriodoColonial"/>
-        <tc:perteneceA rdf:resource="http://example.org/ontologia/turismoArequipa#PeriodoRepublicano"/>
-        <tc:gestionadoPor rdf:resource="http://example.org/ontologia/turismoArequipa#ArquidiocesisArequipa"/>
-        <tc:disenadoPor rdf:resource="http://example.org/ontologia/turismoArequipa#LucasPoblete"/>
-        <tc:anioReferencia rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1656</tc:anioReferencia>
-      </tc:Iglesia>
-    </tc:describeA>
-    <tc:identificadorExterno>Q2942282</tc:identificadorExterno>
-  </tc:RecursoExterno>
-  <owl:DatatypeProperty rdf:about="http://example.org/ontologia/turismoArequipa#distrito">
-    <rdfs:label xml:lang="es">distrito</rdfs:label>
-    <rdfs:domain rdf:resource="http://example.org/ontologia/turismoArequipa#Ubicacion"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-  </owl:DatatypeProperty>
-  <owl:DatatypeProperty rdf:about="http://example.org/ontologia/turismoArequipa#fechaInicio">
-    <rdfs:label xml:lang="es">fecha de inicio</rdfs:label>
-    <rdfs:domain rdf:resource="http://example.org/ontologia/turismoArequipa#EventoCultural"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
-  </owl:DatatypeProperty>
-  <owl:ObjectProperty rdf:about="http://example.org/ontologia/turismoArequipa#disenadoPor">
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#disenadoPor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
     <rdfs:label xml:lang="es">disenado por</rdfs:label>
     <rdfs:comment xml:lang="es">Vincula un sitio con la persona que lo diseno o reconstruyo.</rdfs:comment>
     <rdfs:domain rdf:resource="http://example.org/ontologia/turismoArequipa#SitioCultural"/>
     <rdfs:range rdf:resource="http://example.org/ontologia/turismoArequipa#Persona"/>
-  </owl:ObjectProperty>
-  <owl:DatatypeProperty rdf:about="http://example.org/ontologia/turismoArequipa#urlEndpoint">
-    <rdfs:label xml:lang="es">URL del endpoint</rdfs:label>
-    <rdfs:domain rdf:resource="http://example.org/ontologia/turismoArequipa#Fuente"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
-  </owl:DatatypeProperty>
-  <owl:Ontology rdf:about="http://example.org/ontologia/turismoArequipa">
-    <rdfs:label xml:lang="es">Ontologia de turismo cultural de Arequipa</rdfs:label>
-    <rdfs:comment xml:lang="es">Representa sitios culturales de Arequipa, su ubicacion, periodo historico, gestion institucional y eventos, y los vincula con entidades de Wikidata.</rdfs:comment>
-  </owl:Ontology>
-  <owl:DatatypeProperty rdf:about="http://example.org/ontologia/turismoArequipa#anioReferencia">
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#RecursoWD_Q5047944">
+    <rdf:type rdf:resource="http://example.org/ontologia/turismoArequipa#RecursoExterno"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Entidad Q5047944 en Wikidata</rdfs:label>
+    <tc:obtenidoDe rdf:resource="http://example.org/ontologia/turismoArequipa#Wikidata"/>
+    <tc:describeA rdf:resource="http://example.org/ontologia/turismoArequipa#CasaDelMoral"/>
+    <tc:identificadorExterno>Q5047944</tc:identificadorExterno>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#ArquidiocesisArequipa">
+    <rdf:type rdf:resource="http://example.org/ontologia/turismoArequipa#Institucion"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Arquidiócesis de Arequipa</rdfs:label>
+    <rdfs:comment>Administra la Basilica Catedral de Arequipa segun la ficha de Wikipedia de la catedral.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#Iglesia">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologia/turismoArequipa#SitioCultural"/>
+    <rdfs:label xml:lang="es">Iglesia</rdfs:label>
+    <rdfs:comment xml:lang="es">Templo cristiano, incluye catedrales.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#Ubicacion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Ubicacion</rdfs:label>
+    <rdfs:comment xml:lang="es">Lugar geografico (ciudad, distrito) donde esta un sitio cultural.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#Institucion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Institucion</rdfs:label>
+    <rdfs:comment xml:lang="es">Organizacion que gestiona o administra un sitio cultural.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#ciudad">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="es">ciudad</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.org/ontologia/turismoArequipa#Ubicacion"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#UbicacionMuseoSantuariosAndinos">
+    <rdf:type rdf:resource="http://example.org/ontologia/turismoArequipa#Ubicacion"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Ubicación de Museo Santuarios Andinos</rdfs:label>
+    <tc:ciudad rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Arequipa</tc:ciudad>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#SantaCatalina">
+    <rdf:type rdf:resource="http://example.org/ontologia/turismoArequipa#Monasterio"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Monasterio de Santa Catalina</rdfs:label>
+    <rdfs:comment xml:lang="es">anioReferencia = 1579: fecha de inicio (P571) registrada en Wikidata.</rdfs:comment>
+    <rdfs:seeAlso rdf:resource="https://es.wikipedia.org/wiki/Monasterio_de_Santa_Catalina_de_Siena_(Arequipa)"/>
+    <tc:tieneUbicacion rdf:resource="http://example.org/ontologia/turismoArequipa#UbicacionSantaCatalina"/>
+    <tc:perteneceA rdf:resource="http://example.org/ontologia/turismoArequipa#PeriodoColonial"/>
+    <tc:anioReferencia rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1579</tc:anioReferencia>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#anioReferencia">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
     <rdfs:label xml:lang="es">anio de referencia historica</rdfs:label>
     <rdfs:comment xml:lang="es">Anio historico documentado del sitio (fundacion, finalizacion o reconstruccion). El criterio de cada sitio esta en su rdfs:comment.</rdfs:comment>
     <rdfs:domain rdf:resource="http://example.org/ontologia/turismoArequipa#SitioCultural"/>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
-  </owl:DatatypeProperty>
-  <tc:EventoCultural rdf:about="http://example.org/ontologia/turismoArequipa#VisitaDePrueba">
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#CatedralArequipa">
+    <rdf:type rdf:resource="http://example.org/ontologia/turismoArequipa#Iglesia"/>
+    <rdf:type rdf:resource="http://example.org/ontologia/turismoArequipa#Monumento"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Catedral de Arequipa</rdfs:label>
+    <rdfs:comment xml:lang="es">anioReferencia = 1656: finalizacion de la catedral colonial, destruida por incendio en 1844 y reconstruida despues; por eso pertenece a dos periodos.</rdfs:comment>
+    <rdfs:seeAlso rdf:resource="https://es.wikipedia.org/wiki/Catedral_de_Arequipa"/>
+    <tc:tieneUbicacion rdf:resource="http://example.org/ontologia/turismoArequipa#UbicacionCatedralArequipa"/>
+    <tc:perteneceA rdf:resource="http://example.org/ontologia/turismoArequipa#PeriodoColonial"/>
+    <tc:perteneceA rdf:resource="http://example.org/ontologia/turismoArequipa#PeriodoRepublicano"/>
+    <tc:gestionadoPor rdf:resource="http://example.org/ontologia/turismoArequipa#ArquidiocesisArequipa"/>
+    <tc:disenadoPor rdf:resource="http://example.org/ontologia/turismoArequipa#LucasPoblete"/>
+    <tc:anioReferencia rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1656</tc:anioReferencia>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#RecursoWD_Q5912363">
+    <rdf:type rdf:resource="http://example.org/ontologia/turismoArequipa#RecursoExterno"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Entidad Q5912363 en Wikidata</rdfs:label>
+    <tc:obtenidoDe rdf:resource="http://example.org/ontologia/turismoArequipa#Wikidata"/>
+    <tc:describeA rdf:resource="http://example.org/ontologia/turismoArequipa#IglesiaCompania"/>
+    <tc:identificadorExterno>Q5912363</tc:identificadorExterno>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#RecursoWD_Q16609845">
+    <rdf:type rdf:resource="http://example.org/ontologia/turismoArequipa#RecursoExterno"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Entidad Q16609845 en Wikidata</rdfs:label>
+    <tc:obtenidoDe rdf:resource="http://example.org/ontologia/turismoArequipa#Wikidata"/>
+    <tc:describeA rdf:resource="http://example.org/ontologia/turismoArequipa#MuseoSantuariosAndinos"/>
+    <tc:identificadorExterno>Q16609845</tc:identificadorExterno>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <rdfs:label xml:lang="es">Ontologia de turismo cultural de Arequipa</rdfs:label>
+    <rdfs:comment xml:lang="es">Representa sitios culturales de Arequipa, su ubicacion, periodo historico, gestion institucional y eventos, y los vincula con entidades de Wikidata.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#Fuente">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Fuente</rdfs:label>
+    <rdfs:comment xml:lang="es">Sistema o servicio externo del que se obtienen datos (por ejemplo, el endpoint SPARQL de Wikidata).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#MuseoSantuariosAndinos">
+    <rdf:type rdf:resource="http://example.org/ontologia/turismoArequipa#Museo"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Museo Santuarios Andinos</rdfs:label>
+    <rdfs:comment xml:lang="es">anioReferencia = 1997: fecha de inicio (P571, 1997-03-26) registrada en Wikidata. Sin periodo historico asignado: no hay una fuente que lo fije, se deja sin dato.</rdfs:comment>
+    <rdfs:seeAlso rdf:resource="https://es.wikipedia.org/wiki/Museo_Santuarios_Andinos"/>
+    <tc:tieneUbicacion rdf:resource="http://example.org/ontologia/turismoArequipa#UbicacionMuseoSantuariosAndinos"/>
+    <tc:gestionadoPor rdf:resource="http://example.org/ontologia/turismoArequipa#UCSM"/>
+    <tc:anioReferencia rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1997</tc:anioReferencia>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#RecursoWD_Q2942282">
+    <rdf:type rdf:resource="http://example.org/ontologia/turismoArequipa#RecursoExterno"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Entidad Q2942282 en Wikidata</rdfs:label>
+    <tc:obtenidoDe rdf:resource="http://example.org/ontologia/turismoArequipa#Wikidata"/>
+    <tc:describeA rdf:resource="http://example.org/ontologia/turismoArequipa#CatedralArequipa"/>
+    <tc:identificadorExterno>Q2942282</tc:identificadorExterno>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#CasaDelMoral">
+    <rdf:type rdf:resource="http://example.org/ontologia/turismoArequipa#Casona"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Casa del Moral</rdfs:label>
+    <rdfs:comment xml:lang="es">anioReferencia = 1730: construccion hacia 1730 segun Wikipedia (otras fuentes indican 1733).</rdfs:comment>
+    <rdfs:seeAlso rdf:resource="https://es.wikipedia.org/wiki/Casa_del_Moral"/>
+    <tc:tieneUbicacion rdf:resource="http://example.org/ontologia/turismoArequipa#UbicacionCasaDelMoral"/>
+    <tc:perteneceA rdf:resource="http://example.org/ontologia/turismoArequipa#PeriodoColonial"/>
+    <tc:anioReferencia rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1730</tc:anioReferencia>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#LucasPoblete">
+    <rdf:type rdf:resource="http://example.org/ontologia/turismoArequipa#Persona"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Lucas Poblete</rdfs:label>
+    <rdfs:comment>Arquitecto arequipeno de la reconstruccion de la catedral tras el incendio de 1844 (Wikipedia).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#SitioCultural">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Sitio cultural</rdfs:label>
+    <rdfs:comment xml:lang="es">Lugar de interes patrimonial o cultural que un visitante puede conocer. Es la clase central del dominio.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#UbicacionCatedralArequipa">
+    <rdf:type rdf:resource="http://example.org/ontologia/turismoArequipa#Ubicacion"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Ubicación de Catedral de Arequipa</rdfs:label>
+    <tc:ciudad rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Arequipa</tc:ciudad>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#Casona">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologia/turismoArequipa#SitioCultural"/>
+    <rdfs:label xml:lang="es">Casona</rdfs:label>
+    <rdfs:comment xml:lang="es">Casa senorial historica.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#VisitaDePrueba">
+    <rdf:type rdf:resource="http://example.org/ontologia/turismoArequipa#EventoCultural"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdfs:label>Visita de prueba (actividad simulada)</rdfs:label>
     <rdfs:comment xml:lang="es">Evento simulado para demostrar el modelo de agenda; sus fechas no son reales.</rdfs:comment>
-    <tc:seRealizaEn>
-      <tc:Monasterio rdf:about="http://example.org/ontologia/turismoArequipa#SantaCatalina">
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-        <rdfs:label>Monasterio de Santa Catalina</rdfs:label>
-        <rdfs:comment xml:lang="es">anioReferencia = 1579: fecha de inicio (P571) registrada en Wikidata.</rdfs:comment>
-        <rdfs:seeAlso rdf:resource="https://es.wikipedia.org/wiki/Monasterio_de_Santa_Catalina_de_Siena_(Arequipa)"/>
-        <tc:tieneUbicacion rdf:resource="http://example.org/ontologia/turismoArequipa#UbicacionSantaCatalina"/>
-        <tc:perteneceA rdf:resource="http://example.org/ontologia/turismoArequipa#PeriodoColonial"/>
-        <tc:anioReferencia rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1579</tc:anioReferencia>
-      </tc:Monasterio>
-    </tc:seRealizaEn>
+    <tc:seRealizaEn rdf:resource="http://example.org/ontologia/turismoArequipa#SantaCatalina"/>
     <tc:fechaInicio rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-01T10:00:00</tc:fechaInicio>
     <tc:fechaFin rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-01T11:00:00</tc:fechaFin>
-  </tc:EventoCultural>
-  <owl:ObjectProperty rdf:about="http://example.org/ontologia/turismoArequipa#tieneUbicacion">
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#Monumento">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologia/turismoArequipa#SitioCultural"/>
+    <rdfs:label xml:lang="es">Monumento</rdfs:label>
+    <rdfs:comment xml:lang="es">Construccion o conjunto declarado de valor historico; un sitio puede ser a la vez Iglesia y Monumento.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#EventoCultural">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Evento cultural</rdfs:label>
+    <rdfs:comment xml:lang="es">Actividad con fecha de inicio y fin que se realiza en un sitio cultural.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#tieneUbicacion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
     <rdfs:label xml:lang="es">tiene ubicacion</rdfs:label>
     <rdfs:comment xml:lang="es">Relaciona un sitio cultural con el lugar donde esta.</rdfs:comment>
     <rdfs:domain rdf:resource="http://example.org/ontologia/turismoArequipa#SitioCultural"/>
     <rdfs:range rdf:resource="http://example.org/ontologia/turismoArequipa#Ubicacion"/>
-  </owl:ObjectProperty>
-  <owl:DatatypeProperty rdf:about="http://example.org/ontologia/turismoArequipa#ciudad">
-    <rdfs:label xml:lang="es">ciudad</rdfs:label>
-    <rdfs:domain rdf:resource="http://example.org/ontologia/turismoArequipa#Ubicacion"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-  </owl:DatatypeProperty>
-  <tc:RecursoExterno rdf:about="http://example.org/ontologia/turismoArequipa#RecursoWD_Q5912363">
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#Monasterio">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologia/turismoArequipa#SitioCultural"/>
+    <rdfs:label xml:lang="es">Monasterio</rdfs:label>
+    <rdfs:comment xml:lang="es">Edificio habitado por monjes o monjas.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#IglesiaCompania">
+    <rdf:type rdf:resource="http://example.org/ontologia/turismoArequipa#Iglesia"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label>Entidad Q5912363 en Wikidata</rdfs:label>
-    <tc:obtenidoDe rdf:resource="http://example.org/ontologia/turismoArequipa#Wikidata"/>
-    <tc:describeA>
-      <tc:Iglesia rdf:about="http://example.org/ontologia/turismoArequipa#IglesiaCompania">
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-        <rdfs:label>Iglesia de la Compañía de Jesús</rdfs:label>
-        <rdfs:comment xml:lang="es">anioReferencia = 1698: fachada principal reconstruida en 1698-99 tras un terremoto.</rdfs:comment>
-        <rdfs:seeAlso rdf:resource="https://es.wikipedia.org/wiki/Iglesia_de_la_Compa%C3%B1%C3%ADa_(Arequipa)"/>
-        <tc:tieneUbicacion rdf:resource="http://example.org/ontologia/turismoArequipa#UbicacionIglesiaCompania"/>
-        <tc:perteneceA rdf:resource="http://example.org/ontologia/turismoArequipa#PeriodoColonial"/>
-        <tc:anioReferencia rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1698</tc:anioReferencia>
-      </tc:Iglesia>
-    </tc:describeA>
-    <tc:identificadorExterno>Q5912363</tc:identificadorExterno>
-  </tc:RecursoExterno>
-  <owl:ObjectProperty rdf:about="http://example.org/ontologia/turismoArequipa#obtenidoDe">
-    <rdfs:label xml:lang="es">obtenido de</rdfs:label>
-    <rdfs:comment xml:lang="es">Indica la fuente externa de la que proviene un recurso externo.</rdfs:comment>
-    <rdfs:domain rdf:resource="http://example.org/ontologia/turismoArequipa#RecursoExterno"/>
-    <rdfs:range rdf:resource="http://example.org/ontologia/turismoArequipa#Fuente"/>
-  </owl:ObjectProperty>
-  <owl:DatatypeProperty rdf:about="http://example.org/ontologia/turismoArequipa#identificadorExterno">
-    <rdfs:label xml:lang="es">identificador externo</rdfs:label>
-    <rdfs:comment xml:lang="es">Identificador del recurso en la fuente externa (por ejemplo el codigo Q de Wikidata).</rdfs:comment>
-    <rdfs:domain rdf:resource="http://example.org/ontologia/turismoArequipa#RecursoExterno"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-  </owl:DatatypeProperty>
-  <owl:ObjectProperty rdf:about="http://example.org/ontologia/turismoArequipa#gestionadoPor">
-    <rdfs:label xml:lang="es">gestionado por</rdfs:label>
-    <rdfs:comment xml:lang="es">Vincula un sitio con la institucion que lo administra.</rdfs:comment>
-    <rdfs:domain rdf:resource="http://example.org/ontologia/turismoArequipa#SitioCultural"/>
-    <rdfs:range rdf:resource="http://example.org/ontologia/turismoArequipa#Institucion"/>
-  </owl:ObjectProperty>
-  <owl:ObjectProperty rdf:about="http://example.org/ontologia/turismoArequipa#describeA">
-    <rdfs:label xml:lang="es">describe a</rdfs:label>
-    <rdfs:comment xml:lang="es">Relaciona un recurso externo con el sitio local que describe.</rdfs:comment>
-    <rdfs:domain rdf:resource="http://example.org/ontologia/turismoArequipa#RecursoExterno"/>
-    <rdfs:range rdf:resource="http://example.org/ontologia/turismoArequipa#SitioCultural"/>
-  </owl:ObjectProperty>
-  <tc:RecursoExterno rdf:about="http://example.org/ontologia/turismoArequipa#RecursoWD_Q16609845">
+    <rdfs:label>Iglesia de la Compañía de Jesús</rdfs:label>
+    <rdfs:comment xml:lang="es">anioReferencia = 1698: fachada principal reconstruida en 1698-99 tras un terremoto.</rdfs:comment>
+    <rdfs:seeAlso rdf:resource="https://es.wikipedia.org/wiki/Iglesia_de_la_Compa%C3%B1%C3%ADa_(Arequipa)"/>
+    <tc:tieneUbicacion rdf:resource="http://example.org/ontologia/turismoArequipa#UbicacionIglesiaCompania"/>
+    <tc:perteneceA rdf:resource="http://example.org/ontologia/turismoArequipa#PeriodoColonial"/>
+    <tc:anioReferencia rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1698</tc:anioReferencia>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#Wikidata">
+    <rdf:type rdf:resource="http://example.org/ontologia/turismoArequipa#Fuente"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label>Entidad Q16609845 en Wikidata</rdfs:label>
-    <tc:obtenidoDe rdf:resource="http://example.org/ontologia/turismoArequipa#Wikidata"/>
-    <tc:describeA>
-      <tc:Museo rdf:about="http://example.org/ontologia/turismoArequipa#MuseoSantuariosAndinos">
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-        <rdfs:label>Museo Santuarios Andinos</rdfs:label>
-        <rdfs:comment xml:lang="es">anioReferencia = 1997: fecha de inicio (P571, 1997-03-26) registrada en Wikidata. Sin periodo historico asignado: no hay una fuente que lo fije, se deja sin dato.</rdfs:comment>
-        <rdfs:seeAlso rdf:resource="https://es.wikipedia.org/wiki/Museo_Santuarios_Andinos"/>
-        <tc:tieneUbicacion rdf:resource="http://example.org/ontologia/turismoArequipa#UbicacionMuseoSantuariosAndinos"/>
-        <tc:gestionadoPor rdf:resource="http://example.org/ontologia/turismoArequipa#UCSM"/>
-        <tc:anioReferencia rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1997</tc:anioReferencia>
-      </tc:Museo>
-    </tc:describeA>
-    <tc:identificadorExterno>Q16609845</tc:identificadorExterno>
-  </tc:RecursoExterno>
-  <tc:RecursoExterno rdf:about="http://example.org/ontologia/turismoArequipa#RecursoWD_Q1538957">
+    <rdfs:label>Wikidata</rdfs:label>
+    <tc:urlEndpoint rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://query.wikidata.org/sparql</tc:urlEndpoint>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#RecursoWD_Q1538957">
+    <rdf:type rdf:resource="http://example.org/ontologia/turismoArequipa#RecursoExterno"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdfs:label>Entidad Q1538957 en Wikidata</rdfs:label>
     <tc:obtenidoDe rdf:resource="http://example.org/ontologia/turismoArequipa#Wikidata"/>
     <tc:describeA rdf:resource="http://example.org/ontologia/turismoArequipa#SantaCatalina"/>
     <tc:identificadorExterno>Q1538957</tc:identificadorExterno>
-  </tc:RecursoExterno>
-  <owl:ObjectProperty rdf:about="http://example.org/ontologia/turismoArequipa#creadaPor">
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#UCSM">
+    <rdf:type rdf:resource="http://example.org/ontologia/turismoArequipa#Institucion"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Universidad Católica de Santa María</rdfs:label>
+    <rdfs:comment>Propietaria y operadora del Museo Santuarios Andinos segun Wikidata (propiedades P127 y P137).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#gestionadoPor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="es">gestionado por</rdfs:label>
+    <rdfs:comment xml:lang="es">Vincula un sitio con la institucion que lo administra.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontologia/turismoArequipa#SitioCultural"/>
+    <rdfs:range rdf:resource="http://example.org/ontologia/turismoArequipa#Institucion"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#PeriodoColonial">
+    <rdf:type rdf:resource="http://example.org/ontologia/turismoArequipa#PeriodoHistorico"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Periodo colonial</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#Persona">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Persona</rdfs:label>
+    <rdfs:comment xml:lang="es">Persona vinculada a un sitio u obra (por ejemplo, arquitecto).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#fechaInicio">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="es">fecha de inicio</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.org/ontologia/turismoArequipa#EventoCultural"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#creadaPor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
     <rdfs:label xml:lang="es">creada por</rdfs:label>
     <rdfs:comment xml:lang="es">Vincula una obra con su autor.</rdfs:comment>
     <rdfs:domain rdf:resource="http://example.org/ontologia/turismoArequipa#Obra"/>
     <rdfs:range rdf:resource="http://example.org/ontologia/turismoArequipa#Persona"/>
-  </owl:ObjectProperty>
-  <owl:Class rdf:about="http://example.org/ontologia/turismoArequipa#SitioArqueologico">
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#fechaFin">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="es">fecha de fin</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.org/ontologia/turismoArequipa#EventoCultural"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#Obra">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Obra</rdfs:label>
+    <rdfs:comment xml:lang="es">Obra de arte o bien mueble expuesto en un sitio. Reservada para ampliar el catalogo con colecciones.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#seRealizaEn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="es">se realiza en</rdfs:label>
+    <rdfs:comment xml:lang="es">Indica el sitio donde ocurre un evento cultural.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontologia/turismoArequipa#EventoCultural"/>
+    <rdfs:range rdf:resource="http://example.org/ontologia/turismoArequipa#SitioCultural"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#SitioArqueologico">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:subClassOf rdf:resource="http://example.org/ontologia/turismoArequipa#SitioCultural"/>
     <rdfs:label xml:lang="es">Sitio arqueologico</rdfs:label>
     <rdfs:comment xml:lang="es">Lugar con vestigios materiales de ocupaciones pasadas. Reservada para ampliar el catalogo.</rdfs:comment>
-  </owl:Class>
-  <tc:Institucion rdf:about="http://example.org/ontologia/turismoArequipa#ArquidiocesisArequipa">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label>Arquidiócesis de Arequipa</rdfs:label>
-    <rdfs:comment>Administra la Basilica Catedral de Arequipa segun la ficha de Wikipedia de la catedral.</rdfs:comment>
-  </tc:Institucion>
-  <owl:Class rdf:about="http://example.org/ontologia/turismoArequipa#Museo">
-    <rdfs:subClassOf rdf:resource="http://example.org/ontologia/turismoArequipa#SitioCultural"/>
-    <rdfs:label xml:lang="es">Museo</rdfs:label>
-    <rdfs:comment xml:lang="es">Institucion que conserva y expone colecciones con valor cultural.</rdfs:comment>
-  </owl:Class>
-  <tc:Persona rdf:about="http://example.org/ontologia/turismoArequipa#LucasPoblete">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label>Lucas Poblete</rdfs:label>
-    <rdfs:comment>Arquitecto arequipeno de la reconstruccion de la catedral tras el incendio de 1844 (Wikipedia).</rdfs:comment>
-  </tc:Persona>
-  <tc:Ubicacion rdf:about="http://example.org/ontologia/turismoArequipa#UbicacionIglesiaCompania">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label>Ubicación de Iglesia de la Compañía de Jesús</rdfs:label>
-    <tc:ciudad rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Arequipa</tc:ciudad>
-  </tc:Ubicacion>
-  <tc:Institucion rdf:about="http://example.org/ontologia/turismoArequipa#UCSM">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label>Universidad Católica de Santa María</rdfs:label>
-    <rdfs:comment>Propietaria y operadora del Museo Santuarios Andinos segun Wikidata (propiedades P127 y P137).</rdfs:comment>
-  </tc:Institucion>
-  <owl:Class rdf:about="http://example.org/ontologia/turismoArequipa#PeriodoHistorico">
-    <rdfs:label xml:lang="es">Periodo historico</rdfs:label>
-    <rdfs:comment xml:lang="es">Etapa historica a la que se asocia un sitio (por ejemplo colonial o republicano).</rdfs:comment>
-  </owl:Class>
-  <owl:Class rdf:about="http://example.org/ontologia/turismoArequipa#Fuente">
-    <rdfs:label xml:lang="es">Fuente</rdfs:label>
-    <rdfs:comment xml:lang="es">Sistema o servicio externo del que se obtienen datos (por ejemplo, el endpoint SPARQL de Wikidata).</rdfs:comment>
-  </owl:Class>
-  <tc:Ubicacion rdf:about="http://example.org/ontologia/turismoArequipa#UbicacionCatedralArequipa">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label>Ubicación de Catedral de Arequipa</rdfs:label>
-    <tc:ciudad rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Arequipa</tc:ciudad>
-  </tc:Ubicacion>
-  <tc:Ubicacion rdf:about="http://example.org/ontologia/turismoArequipa#UbicacionSantaCatalina">
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#UbicacionSantaCatalina">
+    <rdf:type rdf:resource="http://example.org/ontologia/turismoArequipa#Ubicacion"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdfs:label>Ubicación de Monasterio de Santa Catalina</rdfs:label>
     <tc:ciudad rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Arequipa</tc:ciudad>
     <tc:distrito rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Arequipa</tc:distrito>
-  </tc:Ubicacion>
-  <tc:Ubicacion rdf:about="http://example.org/ontologia/turismoArequipa#UbicacionMuseoSantuariosAndinos">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label>Ubicación de Museo Santuarios Andinos</rdfs:label>
-    <tc:ciudad rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Arequipa</tc:ciudad>
-  </tc:Ubicacion>
-  <owl:Class rdf:about="http://example.org/ontologia/turismoArequipa#RecursoExterno">
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#Museo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologia/turismoArequipa#SitioCultural"/>
+    <rdfs:label xml:lang="es">Museo</rdfs:label>
+    <rdfs:comment xml:lang="es">Institucion que conserva y expone colecciones con valor cultural.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#urlEndpoint">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="es">URL del endpoint</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.org/ontologia/turismoArequipa#Fuente"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#exhibidaEn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="es">exhibida en</rdfs:label>
+    <rdfs:comment xml:lang="es">Vincula una obra con el sitio donde se exhibe.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontologia/turismoArequipa#Obra"/>
+    <rdfs:range rdf:resource="http://example.org/ontologia/turismoArequipa#SitioCultural"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#obtenidoDe">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="es">obtenido de</rdfs:label>
+    <rdfs:comment xml:lang="es">Indica la fuente externa de la que proviene un recurso externo.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontologia/turismoArequipa#RecursoExterno"/>
+    <rdfs:range rdf:resource="http://example.org/ontologia/turismoArequipa#Fuente"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#identificadorExterno">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="es">identificador externo</rdfs:label>
+    <rdfs:comment xml:lang="es">Identificador del recurso en la fuente externa (por ejemplo el codigo Q de Wikidata).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontologia/turismoArequipa#RecursoExterno"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#PeriodoHistorico">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Periodo historico</rdfs:label>
+    <rdfs:comment xml:lang="es">Etapa historica a la que se asocia un sitio (por ejemplo colonial o republicano).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#distrito">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="es">distrito</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.org/ontologia/turismoArequipa#Ubicacion"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#RecursoExterno">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label xml:lang="es">Recurso externo</rdfs:label>
     <rdfs:comment xml:lang="es">Entidad descrita en una fuente externa que corresponde a un sitio local.</rdfs:comment>
-  </owl:Class>
-  <owl:Class rdf:about="http://example.org/ontologia/turismoArequipa#Iglesia">
-    <rdfs:subClassOf rdf:resource="http://example.org/ontologia/turismoArequipa#SitioCultural"/>
-    <rdfs:label xml:lang="es">Iglesia</rdfs:label>
-    <rdfs:comment xml:lang="es">Templo cristiano, incluye catedrales.</rdfs:comment>
-  </owl:Class>
-  <owl:Class rdf:about="http://example.org/ontologia/turismoArequipa#Monumento">
-    <rdfs:subClassOf rdf:resource="http://example.org/ontologia/turismoArequipa#SitioCultural"/>
-    <rdfs:label xml:lang="es">Monumento</rdfs:label>
-    <rdfs:comment xml:lang="es">Construccion o conjunto declarado de valor historico; un sitio puede ser a la vez Iglesia y Monumento.</rdfs:comment>
-  </owl:Class>
-  <owl:Class rdf:about="http://example.org/ontologia/turismoArequipa#Obra">
-    <rdfs:label xml:lang="es">Obra</rdfs:label>
-    <rdfs:comment xml:lang="es">Obra de arte o bien mueble expuesto en un sitio. Reservada para ampliar el catalogo con colecciones.</rdfs:comment>
-  </owl:Class>
-  <owl:Class rdf:about="http://example.org/ontologia/turismoArequipa#Persona">
-    <rdfs:label xml:lang="es">Persona</rdfs:label>
-    <rdfs:comment xml:lang="es">Persona vinculada a un sitio u obra (por ejemplo, arquitecto).</rdfs:comment>
-  </owl:Class>
-  <owl:Class rdf:about="http://example.org/ontologia/turismoArequipa#Ubicacion">
-    <rdfs:label xml:lang="es">Ubicacion</rdfs:label>
-    <rdfs:comment xml:lang="es">Lugar geografico (ciudad, distrito) donde esta un sitio cultural.</rdfs:comment>
-  </owl:Class>
-  <tc:PeriodoHistorico rdf:about="http://example.org/ontologia/turismoArequipa#PeriodoRepublicano">
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#describeA">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="es">describe a</rdfs:label>
+    <rdfs:comment xml:lang="es">Relaciona un recurso externo con el sitio local que describe.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontologia/turismoArequipa#RecursoExterno"/>
+    <rdfs:range rdf:resource="http://example.org/ontologia/turismoArequipa#SitioCultural"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#PeriodoRepublicano">
+    <rdf:type rdf:resource="http://example.org/ontologia/turismoArequipa#PeriodoHistorico"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdfs:label>Periodo republicano</rdfs:label>
-  </tc:PeriodoHistorico>
-  <owl:Class rdf:about="http://example.org/ontologia/turismoArequipa#Institucion">
-    <rdfs:label xml:lang="es">Institucion</rdfs:label>
-    <rdfs:comment xml:lang="es">Organizacion que gestiona o administra un sitio cultural.</rdfs:comment>
-  </owl:Class>
-  <owl:Class rdf:about="http://example.org/ontologia/turismoArequipa#Monasterio">
-    <rdfs:subClassOf rdf:resource="http://example.org/ontologia/turismoArequipa#SitioCultural"/>
-    <rdfs:label xml:lang="es">Monasterio</rdfs:label>
-    <rdfs:comment xml:lang="es">Edificio habitado por monjes o monjas.</rdfs:comment>
-  </owl:Class>
-  <tc:PeriodoHistorico rdf:about="http://example.org/ontologia/turismoArequipa#PeriodoColonial">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdfs:label>Periodo colonial</rdfs:label>
-  </tc:PeriodoHistorico>
-  <tc:Ubicacion rdf:about="http://example.org/ontologia/turismoArequipa#UbicacionCasaDelMoral">
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologia/turismoArequipa#UbicacionCasaDelMoral">
+    <rdf:type rdf:resource="http://example.org/ontologia/turismoArequipa#Ubicacion"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdfs:label>Ubicación de Casa del Moral</rdfs:label>
     <tc:ciudad rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Arequipa</tc:ciudad>
-  </tc:Ubicacion>
-  <owl:Class rdf:about="http://example.org/ontologia/turismoArequipa#EventoCultural">
-    <rdfs:label xml:lang="es">Evento cultural</rdfs:label>
-    <rdfs:comment xml:lang="es">Actividad con fecha de inicio y fin que se realiza en un sitio cultural.</rdfs:comment>
-  </owl:Class>
-  <owl:Class rdf:about="http://example.org/ontologia/turismoArequipa#SitioCultural">
-    <rdfs:label xml:lang="es">Sitio cultural</rdfs:label>
-    <rdfs:comment xml:lang="es">Lugar de interes patrimonial o cultural que un visitante puede conocer. Es la clase central del dominio.</rdfs:comment>
-  </owl:Class>
-  <owl:Class rdf:about="http://example.org/ontologia/turismoArequipa#Casona">
-    <rdfs:subClassOf rdf:resource="http://example.org/ontologia/turismoArequipa#SitioCultural"/>
-    <rdfs:label xml:lang="es">Casona</rdfs:label>
-    <rdfs:comment xml:lang="es">Casa senorial historica.</rdfs:comment>
-  </owl:Class>
+  </rdf:Description>
 </rdf:RDF>

@@ -1,6 +1,6 @@
 # Evidencia de ejecución de las consultas SPARQL locales
 
-Ejecutado el 2026-12-09 21:59 con RDFLib. Grafo cargado: 263 triples (`turismo_arequipa.ttl` + `correspondencias.ttl`).
+Ejecutado el 2026-12-12 08:57 con RDFLib. Grafo cargado: 263 triples (`turismo_arequipa.ttl` + `correspondencias.ttl`).
 
 
 ## 01_sitios_ciudad_periodo
@@ -33,6 +33,7 @@ ORDER BY ?sitio
 | Monasterio de Santa Catalina | Arequipa | Periodo colonial |
 | Museo Santuarios Andinos | Arequipa | Sin dato |
 
+
 ## 02_sitios_anteriores_1700
 
 **Propósito:** CONSULTA 2 - SELECT + FILTER Proposito: sitios con anio historico de referencia anterior o igual a 1700, ordenados del mas antiguo al mas reciente. Util para rutas de "origen colonial".
@@ -59,6 +60,7 @@ ORDER BY ?anio
 | Monasterio de Santa Catalina | 1579 |
 | Catedral de Arequipa | 1656 |
 | Iglesia de la Compañía de Jesús | 1698 |
+
 
 ## 03_sitios_por_periodo
 
@@ -87,6 +89,7 @@ ORDER BY DESC(?cantidad)
 | Periodo colonial | 4 |
 | Periodo republicano | 1 |
 
+
 ## 04_museo_gestionado_ucsm
 
 **Propósito:** CONSULTA 4 - ASK Proposito: comprobar si existe un museo gestionado por la Universidad Catolica de Santa Maria. Responde true/false.
@@ -108,6 +111,7 @@ ASK {
 | resultado |
 |---|
 | True |
+
 
 ## 05_construct_schema_org
 
@@ -162,6 +166,7 @@ WHERE {
     schema:sameAs <http://www.wikidata.org/entity/Q1538957> .
 ```
 
+
 ## 06_sitios_con_wikidata
 
 **Propósito:** CONSULTA 6 - SELECT sobre el enlace de identidad (owl:sameAs) Proposito: obtener, para cada sitio local, la entidad equivalente en Wikidata. La aplicacion usa este resultado para construir la consulta al endpoint externo (integracion de datos propios y externos). Requiere cargar correspondencias.ttl.
@@ -194,6 +199,7 @@ ORDER BY ?sitio
 | Iglesia de la Compañía de Jesús | http://www.wikidata.org/entity/Q5912363 |
 | Monasterio de Santa Catalina | http://www.wikidata.org/entity/Q1538957 |
 | Museo Santuarios Andinos | http://www.wikidata.org/entity/Q16609845 |
+
 
 ## 07_eventos_y_sede
 
