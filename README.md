@@ -184,6 +184,21 @@ python convertir_owl.py
 - **Requests** para consumo HTTP del endpoint SPARQL de Wikidata.
 - **Streamlit** para la interfaz web (y una interfaz de consola alternativa).
 
+
+## Video de demostraci?n
+
+En el siguiente enlace se encuentra el video de demostraci?n del proyecto:  
+https://drive.google.com/drive/folders/1h97-iH91tScoUpsdqUwXb_lLyh5D4OBS?usp=sharing
+
+**Resumen de lo explicado en el video:**
+- **Problema y objetivo:** se presenta la necesidad de consultar informaci?n de sitios culturales de Arequipa (ubicaci?n, periodo hist?rico, gestor y actividades) y completarla con datos abiertos sin copiarlos manualmente. El objetivo del proyecto es representar, consultar e integrar esta informaci?n usando tecnolog?as de Web Sem?ntica.
+- **Ontolog?a:** se explica brevemente la ontolog?a desarrollada (clase central `SitioCultural`, subclases como Museo/Monumento/Iglesia/Monasterio/Casona, propiedades de objeto y de dato, e individuos que representan los sitios y recursos del dominio).
+- **Representaci?n RDF:** se muestra c?mo se modelan los datos en RDF/Turtle (`turismo_arequipa.ttl`) mediante URIs, tipos y triples sujeto?predicado?objeto.
+- **Consultas SPARQL:** se ejecutan consultas SPARQL sobre el grafo local (por ejemplo SELECT+OPTIONAL, GROUP BY/COUNT, ASK y CONSTRUCT) para recuperar informaci?n relevante.
+- **Aplicaci?n:** se demuestra el funcionamiento de la aplicaci?n (web/consola), que permite visualizar los sitios del dominio y ejecutar consultas SPARQL.
+- **Integraci?n externa:** se explica c?mo se consume el endpoint SPARQL de Wikidata (sin clave) usando los enlaces `owl:sameAs`, c?mo se procesan los resultados en JSON y c?mo se integran con los datos locales (descripci?n, coordenadas, protecci?n patrimonial, estilo y Wikipedia).
+- **Conclusiones:** se concluye que la soluci?n modela conocimiento, permite consultarlo e integra datos propios con datos externos de forma funcional y extensible.
+
 ## Evidencia y entregables
 - Ontología y datos: `turismo_arequipa.ttl`, `turismo_arequipa.owl`.
 - Alineación/vinculación: `correspondencias.ttl`.
