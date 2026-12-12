@@ -60,7 +60,7 @@ WEB_SEMANTICA-/
 │   └── wikidata_respuesta.json    # Respuesta real de Wikidata (caché/fallback sin conexión)
 ├── evidencias/
 │   └── resultados_consultas.md    # Copia de la evidencia generada
-└── Informe_tecnico_final_Turismo_Arequipa.pdf
+└── Informe final  (1).pdf
 ```
 
 ## Cómo funciona la solución
@@ -191,4 +191,4 @@ python convertir_owl.py
 - Evidencia de ejecución: `resultados_consultas.md` (y `evidencias/`).
 - Fuente externa (respuesta guardada): `datos_externos/wikidata_respuesta.json`.
 - Aplicación: `app.py` / `app_consola.py`.
-- Informe técnico: `Informe_tecnico_final_Turismo_Arequipa.pdf`.
+- Informe técnico: `Informe final  (1).pdf`.

@@ -2,7 +2,7 @@
 # Proposito: obtener, para las entidades Wikidata enlazadas por owl:sameAs,
 # informacion complementaria que no esta en el grafo local: descripcion,
 # coordenadas, fecha de inicio, proteccion patrimonial, estilo arquitectonico
-# y articulo de Wikipedia en espanol.
+# y articulo de Wikipedia en español.
 # Los valores de VALUES se rellenan dinamicamente desde la consulta local 06.
 PREFIX wd:  <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
